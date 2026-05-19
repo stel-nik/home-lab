@@ -167,9 +167,8 @@ The RTX 3090 (24GB VRAM) can't run everything at once. Rule: **one workload at a
 
 | Mode | What runs | VRAM used |
 |---|---|---|
-| Coding | qwen3-coder:30b (Windows Ollama) | ~20GB |
-| RAG app | Docker stack (Ollama + Qdrant + API) | ~16GB |
-| Streaming | Sunshine NVENC | ~2GB |
+| Coding | qwen3-coder:30b (Windows Ollama) | ~23GB |
+| RAG app | Docker stack (Ollama + Qdrant + API) | ~23GB |
 
 ### Switching Modes (Windows PowerShell as Admin)
 

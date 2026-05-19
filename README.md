@@ -1,10 +1,10 @@
-# 🏠 Home Lab — Private GPU & AI Infrastructure
+# Home Lab — Private GPU & AI Infrastructure
 
 > A personal multi-device infrastructure using a Windows PC (RTX 3090) as a private GPU server, accessible securely from anywhere via a Tailscale VPN mesh.
 
 ---
 
-## 📐 Architecture Overview
+## Architecture Overview
 
 ![Network topology](docs/topology.png)
 
@@ -15,7 +15,7 @@
 
 ---
 
-## 🧰 Stack & Tools
+## Stack & Tools
 
 | Category | Tool | Purpose |
 |---|---|---|
@@ -31,7 +31,7 @@
 
 ---
 
-## 🔒 Why Tailscale?
+## Why Tailscale?
 
 Tailscale builds a private WireGuard mesh between all your devices — no port forwarding, no public IP exposure, no VPN server to manage. Every device gets a stable private IP (e.g. `100.x.x.x`) that works anywhere in the world.
 
@@ -43,7 +43,7 @@ This means:
 
 ---
 
-## 🚀 Setup Guides
+## Setup Guides
 
 ### 1. Tailscale Mesh
 
@@ -159,7 +159,7 @@ Configure Sunshine at `https://localhost:47990` on Windows after install.
 
 ---
 
-## ⚡ Workflow Cheatsheet
+## Workflow Cheatsheet
 
 ### GPU Resource Management
 
@@ -204,7 +204,7 @@ groups   # docker should appear in the list
 
 ---
 
-## 🧠 Design Decisions & Trade-offs
+## Design Decisions & Trade-offs
 
 **Why not just SSH from phone?**
 Termius works great for terminal SSH from phones, but Open WebUI gives a proper chat interface — better for quick questions without a keyboard.
@@ -223,12 +223,9 @@ Zero maintenance. WireGuard performance. NAT traversal via DERP relays when dire
 
 ---
 
-## 📁 Related Project
+## Related Project
 
 This infrastructure hosts **[ClinicalRAG](https://github.com/stel-nik/clinical-rag)** — a private on-prem RAG system and LLM agent for clinical document Q&A built with FastAPI, Qdrant, Ollama, and MCP.
 
 ---
 
-## 📬 Contact
-
-[steliosnikolaou.dev](https://steliosnikolaou.dev) · [LinkedIn](https://linkedin.com/in/nikolaou-stelios) · [GitHub](https://github.com/stel-nik)

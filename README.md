@@ -2,6 +2,18 @@
 
 > A personal multi-device infrastructure using a Windows PC (RTX 3090) as a private GPU server, accessible securely from anywhere via a Tailscale VPN mesh.
 
+I built this because I wanted to run large language models locally, without API 
+costs and data leaving my network. I also wanted to make a single powerful Windows 
+PC accessible from my laptops and phones without exposing anything to the public 
+internet. SSH gives me full remote development with the PC's GPU directly in VS Code, 
+while a browser-based chat UI allows quick model access from any device including 
+phones. Additionally, I am managing GPU memory carefully enough to switch between a 
+coding assistant and a RAG pipeline without conflicts.
+
+The result is a private mesh network where any of my devices can reach the pc-GPU server 
+securely, use it for development, LLM inference or game streaming, and where I can wake the machine 
+remotely from anywhere in the world. 
+
 ---
 
 ## Architecture Overview
@@ -202,7 +214,33 @@ groups   # docker should appear in the list
 ```
 
 ---
+## GPU & CUDA Setup
 
+All GPU workloads depend on NVIDIA CUDA running on the host (Windows PC).
+
+| Component | Requirement |
+|---|---|
+| Ollama (Windows) | CUDA via NVIDIA driver — no separate install needed |
+| Docker GPU passthrough | NVIDIA Container Toolkit (`nvidia-container-toolkit`) |
+| Sunshine streaming | NVENC via NVIDIA driver |
+
+**Check CUDA is working:**
+\```bash
+# Windows
+nvidia-smi
+
+# Inside Docker container
+docker exec ollama nvidia-smi
+\```
+
+**NVIDIA Container Toolkit (one-time setup on Windows/WSL2):**
+\```bash
+# allows Docker containers to access the GPU
+nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker
+\```
+
+---
 ## Design Decisions & Trade-offs
 
 **Why not just SSH from phone?**

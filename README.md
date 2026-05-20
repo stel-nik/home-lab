@@ -96,7 +96,8 @@ curl http://<windows-tailscale-ip>:11434/api/tags
 
 Run once to create the container with persistent storage:
 
-```bash
+```
+bash
 docker run -d -p 3000:8080 \
   -e OLLAMA_BASE_URL=http://<windows-tailscale-ip>:11434 \
   -v open-webui:/app/backend/data \
@@ -104,9 +105,10 @@ docker run -d -p 3000:8080 \
   ghcr.io/open-webui/open-webui:main
 ```
 
-After this, always use `start`/`stop` — never `docker run` again:
+After this, always use `start`/`stop`, never `docker run` again:
 
-```bash
+```
+bash
 docker start open-webui   # start
 docker stop open-webui    # stop, frees resources
 docker ps -a              # find container name if forgotten
@@ -225,20 +227,20 @@ All GPU workloads depend on NVIDIA CUDA running on the host (Windows PC).
 | Sunshine streaming | NVENC via NVIDIA driver |
 
 **Check CUDA is working:**
-\```bash
+```bash
 # Windows
 nvidia-smi
 
 # Inside Docker container
 docker exec ollama nvidia-smi
-\```
+```
 
 **NVIDIA Container Toolkit (one-time setup on Windows/WSL2):**
-\```bash
+```bash
 # allows Docker containers to access the GPU
 nvidia-ctk runtime configure --runtime=docker
 sudo systemctl restart docker
-\```
+```
 
 ---
 ## Design Decisions & Trade-offs

@@ -243,19 +243,19 @@ sudo systemctl restart docker
 ---
 ## Design Decisions & Trade-offs
 
-**Why not just SSH from phone?**
+**- Why not just SSH from phone?**\
 Termius works great for terminal SSH from phones, but Open WebUI gives a proper chat interface, better for quick questions without a keyboard.
 
-**Why Open WebUI on Linux, not Windows?**
+**- Why Open WebUI on Linux, not Windows?**\
 On Windows, `ollama run <model>` in the terminal is enough. Open WebUI adds value on devices that don't have Ollama installed and need a network endpoint.
 
-**Why SSH into Windows for coding instead of pointing Roo at the remote IP?**
+**- Why SSH into Windows for coding instead of pointing Roo at the remote IP?**\
 When Roo runs locally on Linux and sends inference to Windows over Tailscale, every completion token streams over the network. When you SSH into Windows and run Roo there, inference is `localhost` and there is no network hop for tokens which provides noticeably faster completions.
 
-**Why not run the coding model alongside the RAG stack?**
+**- Why not run the coding model alongside the RAG stack?**\
 qwen3-coder:30b uses ~23GB VRAM. The RAG stack (Ollama model + Qdrant) uses ~23GB. They don't fit together on a 24GB card. A smaller models would fit but the performance would decrease dramatically.
 
-**Why Tailscale over a self-hosted VPN?**
+**- Why Tailscale over a self-hosted VPN?**\
 Zero maintenance. WireGuard performance. NAT traversal via DERP relays when direct connection isn't possible. The free tier covers all personal devices.
 
 ---

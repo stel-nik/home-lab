@@ -33,7 +33,7 @@
 
 ## Why Tailscale?
 
-Tailscale builds a private WireGuard mesh between all your devices — no port forwarding, no public IP exposure, no VPN server to manage. Every device gets a stable private IP (e.g. `100.x.x.x`) that works anywhere in the world.
+Tailscale builds a private WireGuard mesh between all your devices, no port forwarding, public IP exposure or VPN server to manage. Every device gets a stable private IP (e.g. `100.x.x.x`) that works anywhere in the world.
 
 This means:
 - SSH from a Linux laptop to the Windows PC over Tailscale → same as being on the same LAN
@@ -122,7 +122,7 @@ Base URL: http://localhost:11434
 Model:    qwen3-coder:30b
 ```
 
-This is better than pointing Roo at the remote IP — inference tokens stream locally, zero network latency.
+This is better than pointing Roo at the remote IP, inference tokens stream locally with zero network latency.
 
 ---
 
@@ -150,8 +150,8 @@ getmac /v
 
 ### 6. Sunshine / Moonlight Game Streaming
 
-- **Sunshine** runs on the Windows PC (server) — install from [GitHub releases](https://github.com/LizardByte/Sunshine/releases)
-- **Moonlight** runs on any client device (laptop, phone, TV) — install from [moonlight-stream.org](https://moonlight-stream.org)
+- **Sunshine** runs on the Windows PC (server): install from [GitHub releases](https://github.com/LizardByte/Sunshine/releases)
+- **Moonlight** runs on any client device (laptop, phone, TV): install from [moonlight-stream.org](https://moonlight-stream.org)
 
 Sunshine uses NVIDIA NVENC for hardware-accelerated encoding on the RTX 3090, giving very low latency streaming (~5ms on LAN, ~20-40ms over Tailscale WAN).
 
@@ -206,16 +206,16 @@ groups   # docker should appear in the list
 ## Design Decisions & Trade-offs
 
 **Why not just SSH from phone?**
-Termius works great for terminal SSH from phones, but Open WebUI gives a proper chat interface — better for quick questions without a keyboard.
+Termius works great for terminal SSH from phones, but Open WebUI gives a proper chat interface, better for quick questions without a keyboard.
 
 **Why Open WebUI on Linux, not Windows?**
 On Windows, `ollama run <model>` in the terminal is enough. Open WebUI adds value on devices that don't have Ollama installed and need a network endpoint.
 
 **Why SSH into Windows for coding instead of pointing Roo at the remote IP?**
-When Roo runs locally on Linux and sends inference to Windows over Tailscale, every completion token streams over the network. When you SSH into Windows and run Roo there, inference is `localhost` — no network hop for tokens, noticeably faster completions.
+When Roo runs locally on Linux and sends inference to Windows over Tailscale, every completion token streams over the network. When you SSH into Windows and run Roo there, inference is `localhost` and there is no network hop for tokens which provides noticeably faster completions.
 
 **Why not run the coding model alongside the RAG stack?**
-qwen3-coder:30b uses ~20GB VRAM. The RAG stack (Ollama model + Qdrant) uses ~16GB. They don't fit together on a 24GB card. A smaller coder (7B-14B quantized) would fit alongside RAG — acceptable trade-off if you need both simultaneously.
+qwen3-coder:30b uses ~23GB VRAM. The RAG stack (Ollama model + Qdrant) uses ~23GB. They don't fit together on a 24GB card. A smaller models would fit but the performance would decrease dramatically.
 
 **Why Tailscale over a self-hosted VPN?**
 Zero maintenance. WireGuard performance. NAT traversal via DERP relays when direct connection isn't possible. The free tier covers all personal devices.

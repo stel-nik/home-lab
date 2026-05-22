@@ -264,7 +264,7 @@ Zero maintenance. WireGuard performance. NAT traversal via DERP relays when dire
 
 ## Related Project
 
-This infrastructure hosts **[ClinicalRAG](https://github.com/stel-nik/clinical-rag)** — a private on-prem RAG system and LLM agent for clinical document Q&A built with FastAPI, Qdrant, Ollama, and MCP.
+This infrastructure hosts **[ClinicalRAG](https://github.com/stel-nik/clinical-rag)**, a private on-prem RAG system and LLM agent for clinical document Q&A built with FastAPI, Qdrant, Ollama, and MCP.
 
 ---
 

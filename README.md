@@ -1,4 +1,4 @@
-**# Home Lab: Private GPU Server for Local AI
+# Home Lab: Private GPU Server for Local AI
  
 A Windows PC with an RTX 3090 that I use as a private GPU server. It runs local LLMs and hosts my on-prem RAG project, [ClinicalRAG](https://github.com/stel-nik/clinical-rag). I can reach it from my laptops and phones over a Tailscale (WireGuard) VPN, with no ports open to the public internet. For full remote desktop I use Sunshine and Moonlight, and for lighter tasks SSH or a browser is enough.
  
@@ -84,4 +84,3 @@ The coding model and the RAG stack each use about 23GB of VRAM, so they don't fi
  
 Step-by-step instructions, tests and troubleshooting are in [docs/setup.md](docs/setup.md).
  
-**
